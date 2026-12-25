@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.py[cod]
+cache/*.json
+cache/.*.tmp
+results/budget_state.json
+.pytest_cache/
+results/full/preview/
+results/smoke_failed_attempt*/
+results/pilot_failed_attempt*/

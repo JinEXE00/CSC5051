@@ -1,0 +1,95 @@
+# Fill the Qwen provider endpoints, pricing, budget, and prompt hashes before real calls.
+# Each role is instantiated as its own client, with independent endpoint/key/body settings.
+roles:
+  generator:
+    provider: qwen_provider
+    base_url:  https://api.siliconflow.cn/v1  # e.g. "https://<your-qwen-provider>/v1"
+    model_name: Qwen/Qwen2.5-14B-Instruct
+    model_version: null
+    api_key_env: QWEN_API_KEY
+    max_output_tokens: 2048
+    temperature: 0.7
+    top_p: 0.95
+    extra_body: {}
+    pricing:
+      input_usd_per_million_tokens: 0.10
+      output_usd_per_million_tokens: 0.10
+      recorded_date: 2026-12-15
+
+  weak_verifier:
+    provider: qwen_provider
+    base_url:  https://api.siliconflow.cn/v1  # independently configurable; may match generator
+    model_name: Qwen/Qwen2.5-14B-Instruct
+    model_version: null
+    api_key_env: QWEN_API_KEY
+    max_output_tokens: 256
+    temperature: 0.0
+    top_p: 1.0
+    extra_body: {}
+    pricing:
+      input_usd_per_million_tokens: 0.10
+      output_usd_per_million_tokens: 0.10
+      recorded_date: 2026-12-15
+
+  strong_verifier:
+    provider: deepseek
+    # Official DeepSeek API uses this endpoint and API model ID for V4.1 Flash.
+    base_url: https://api.deepseek.com
+    model_name: deepseek-flash
+    model_version: DeepSeek-V4.1-Flash
+    api_key_env: DEEPSEEK_API_KEY
+    max_output_tokens: 2048
+    temperature: 0.0
+    top_p: 1.0
+    extra_body:
+      thinking:
+        type: disabled
+      reasoning_effort: none
+    pricing:
+      input_usd_per_million_tokens: 0.30
+      output_usd_per_million_tokens: 1.20
+      recorded_date: 2026-12-15
+
+max_budget_usd: 10.0
+max_concurrency: 10
+timeout_seconds: 120
+max_retries: 5
+retry_backoff_seconds: 2.0
+max_input_tokens_per_request: 16384
+max_output_tokens: null # fallback only; role-specific limits take precedence
+temperature: null # fallback only
+top_p: null # fallback only
+run_ids: [11, 22, 33]
+seeds: [42, 2027, 5051]
+
+datasets:
+  eval: data/eval_90.jsonl
+  smoke: data/smoke_6.jsonl
+  manifest: data/source_manifest.json
+
+prompts:
+  generation_version: v1
+  generation_hash: e63e3348faa97328e06eef38b4a7c9fb8147fe022dce49cecce5a702601e1b24
+  system_version: v1
+  system_hash: f89362203f8506b7e189e7c8b1c194a7f233e0d81711d72c075b211d31841c55
+  weak_verifier_version: v1
+  weak_verifier_hash: 9dc012222e94dda5bdfab5684d05c552721ce6d54583e1c227247f94dbbe172c
+  strong_verifier_version: v3
+  strong_verifier_hash: d076eb663a68ea5b66397d47f0a5481731c23148fa38351571d6e655c274a4a7
+  reflection_version: v1
+  reflection_hash: ecb339705b8e877c8ce485c7944135ad515387b67c4ba2400c134fc63c9eb9d7
+
+methods:
+  M0: {enabled: true, candidates: 1, generator_role: generator}
+  M1: {enabled: true, candidates: 4, generator_role: generator}
+  M2: {enabled: true, candidates: 8, generator_role: generator}
+  M3: {enabled: true, candidates: 4, generator_role: generator, verifier_role: weak_verifier}
+  M4: {enabled: true, candidates: 4, generator_role: generator, verifier_role: strong_verifier}
+  M5: {enabled: true, candidates: 1, generator_role: generator, reflection_role: generator, reflection_rounds: 1}
+  M6: {enabled: true, candidates: 7, generator_role: generator, source_method: M2, sample_indices: [0, 1, 2, 3, 4, 5, 6], early_stop_after: 3}
+  SC16: {enabled: false, candidates: 16}
+
+paths:
+  cache: cache
+  results: results
+  budget_state: results/budget_state.json

@@ -1,0 +1,22 @@
+{
+  "selection_seed": 5051,
+  "sources": {
+    "gsm8k": "openai/gsm8k, main config, test split",
+    "math500": "HuggingFaceH4/MATH-500, test split",
+    "aime": "AI-MO/aimo-validation-aime, train split"
+  },
+  "selection": {
+    "gsm8k": "30 records ranked by SHA-256(seed:question), seed=5051",
+    "math500": "15 records each from levels 4 and 5, ranked by SHA-256(seed:unique_id), seed=5051",
+    "aime": "All 15 problems each from 2023 AIME I and 2024 AIME I; source split contains 2022-2024 AIME I only"
+  },
+  "raw_file_sha256": {
+    "aime.jsonl": "20aa6d6bef2a3e0e89ca6b4862bb704e7a177581425656444a38442950598293",
+    "gsm8k_test.jsonl": "fb581f0270b25988e071316835842a1c8449f4e27af6fc0f539ef270b987f9ff",
+    "math500_test.jsonl": "200806fb17234213e909649c09a14ce01ef836b32d3bcb1a261fcf96cda4470f"
+  },
+  "counts": {
+    "eval_90": 90,
+    "smoke_6": 6
+  }
+}

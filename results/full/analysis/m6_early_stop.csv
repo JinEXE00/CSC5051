@@ -1,0 +1,4 @@
+dataset,records,early_stopped,early_stop_rate
+gsm8k,90,85,0.9444444444444444
+math500,90,31,0.34444444444444444
+aime,90,5,0.05555555555555555
